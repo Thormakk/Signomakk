@@ -1197,3 +1197,7 @@ body.sec-corriendo:not(.sec-mano) .procesando:not(.sec-trabajo){visibility:hidde
 }
 .visor-nota:empty{display:none}
 .doc-ayuda:has(~ .aj-hojas:empty){margin-bottom:0}
+@media (min-width:1100px){
+  .cabecera .panel-herr .envoltura{max-width:1060px}
+  .panel-herr .grilla,[data-anuncio="columna"] .panel-herr .grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 56px}
+}
