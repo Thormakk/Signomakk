@@ -103,3 +103,12 @@ body:has(#vista-portada) .pie{margin-top:0}
 .gen-codigo:not(.vacio) > svg,.gen-codigo:not(.vacio) > canvas,.gen-codigo:not(.vacio) > img{background:repeating-conic-gradient(#d4d4d4 0 25%,#fff 0 50%) 0 0/12px 12px}
 @media (hover:none) and (pointer:coarse){.vacia .lector-botones .boton-elegir:not([hidden]){display:inline-flex}}
 @media (hover:none) and (pointer:coarse){.lector-zona .zona-sub{display:none}}
+.leidos{border-top:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.leidos li{border:1px solid var(--linea);border-radius:10px;background:var(--hoja);padding:22px 26px 24px;gap:10px}
+.leido-tipo{font-weight:500}
+.leido-texto{font-family:"Instrument Serif",serif;font-size:clamp(24px,3vw,30px);line-height:1.25;color:var(--tx)}
+.leido-acciones{margin:6px 0 0;flex-wrap:wrap;gap:10px}
+.leido-acciones .boton-principal{display:inline-flex;align-items:center;justify-content:center;color:var(--bg);text-decoration:none}
+.leido-acciones .boton-principal:hover{color:var(--bg)}
+.leer-otro{margin-top:14px;align-self:flex-start}
+.leer-otro[hidden]{display:none}

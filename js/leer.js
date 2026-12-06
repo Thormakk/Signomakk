@@ -55,7 +55,37 @@
   function estado(t) {
     estadoTxt.textContent = t || "";
   }
-  var vistos = {};
+  var vistos = {}, otro = null;
+  function boton(texto, alTocar) {
+    var b = d.createElement("button");
+    b.type = "button";
+    b.className = "boton-principal";
+    b.textContent = T(texto);
+    b.addEventListener("click", function() {
+      alTocar(b);
+    });
+    return b;
+  }
+  function copiarCon(b, valor, texto) {
+    navigator.clipboard.writeText(valor).then(function() {
+      b.textContent = T("Copiado");
+      setTimeout(function() {
+        b.textContent = T(texto);
+      }, 1600);
+    });
+  }
+  function leerOtro() {
+    lista.innerHTML = "";
+    lista.hidden = true;
+    vistos = {};
+    if (otro) otro.hidden = true;
+    zona.hidden = false;
+    estado("");
+    zona.scrollIntoView({
+      block: "nearest",
+      behavior: "smooth"
+    });
+  }
   function mostrar(res) {
     var nuevos = 0;
     res.forEach(function(r) {
@@ -64,53 +94,77 @@
       if (vistos[clave]) return;
       vistos[clave] = 1;
       nuevos++;
-      var li = d.createElement("li"), cab = d.createElement("p"), txt = d.createElement("p"), acc = d.createElement("p");
+      var li = d.createElement("li"), cab = d.createElement("p"), txt = d.createElement("p"), acc = d.createElement("div");
+      var w = wifi(r.text), url = /^https?:\/\/\S+$/i.test(r.text);
       cab.className = "leido-tipo";
-      cab.textContent = NOMBRES[r.format] || r.format;
+      cab.textContent = (NOMBRES[r.format] || r.format) + " · " + T(url ? "Enlace" : w ? "Wifi" : /^BEGIN:VCARD/i.test(r.text) ? "Contacto" : "Texto");
       txt.className = "leido-texto";
       txt.setAttribute("data-no-traducir", "");
       txt.textContent = describir(r.text);
       acc.className = "leido-acciones";
-      var copiar = d.createElement("button");
-      copiar.type = "button";
-      copiar.textContent = "Copiar";
-      copiar.addEventListener("click", function() {
-        navigator.clipboard.writeText(r.text).then(function() {
-          copiar.textContent = "Copiado";
-          setTimeout(function() {
-            copiar.textContent = "Copiar";
-          }, 1600);
-        });
-      });
-      acc.appendChild(copiar);
-      if (/^https?:\/\/\S+$/i.test(r.text)) {
+      if (url) {
         var abrir = d.createElement("a");
+        abrir.className = "boton-principal";
         abrir.href = r.text;
         abrir.target = "_blank";
         abrir.rel = "noopener noreferrer nofollow";
-        abrir.textContent = "Abrir el enlace";
+        abrir.textContent = T("Abrir el enlace");
         acc.appendChild(abrir);
+        acc.appendChild(boton("Copiar", function(b) {
+          copiarCon(b, r.text, "Copiar");
+        }));
+      } else if (w && w.clave) {
+        acc.appendChild(boton("Copiar la contraseña", function(b) {
+          copiarCon(b, w.clave, "Copiar la contraseña");
+        }));
+        acc.appendChild(boton("Copiar todo", function(b) {
+          copiarCon(b, r.text, "Copiar todo");
+        }));
+      } else {
+        acc.appendChild(boton("Copiar", function(b) {
+          copiarCon(b, r.text, "Copiar");
+        }));
       }
       li.appendChild(cab);
       li.appendChild(txt);
       li.appendChild(acc);
       lista.insertBefore(li, lista.firstChild);
     });
-    lista.hidden = !lista.children.length;
+    if (lista.children.length) {
+      zona.hidden = true;
+      lista.hidden = false;
+      if (!otro) {
+        otro = d.createElement("button");
+        otro.type = "button";
+        otro.className = "boton-principal leer-otro";
+        otro.textContent = T("Leer otro código");
+        otro.addEventListener("click", leerOtro);
+        lista.parentNode.insertBefore(otro, lista.nextSibling);
+      }
+      otro.hidden = false;
+      if (nuevos) lista.scrollIntoView({
+        block: "nearest",
+        behavior: "smooth"
+      });
+    }
     return nuevos;
   }
+  function wifi(t) {
+    if (!/^WIFI:/i.test(t)) return null;
+    var sin = function(x) {
+      return x.replace(/\\(.)/g, "$1");
+    };
+    return {
+      red: sin((/[;:]S:((?:\\.|[^;])*)/.exec(t) || [])[1] || ""),
+      clave: sin((/[;:]P:((?:\\.|[^;])*)/.exec(t) || [])[1] || "")
+    };
+  }
   function describir(t) {
-    var w = /^WIFI:/i.test(t) && t;
-    if (w) {
-      var red = (/[;:]S:((?:\\.|[^;])*)/.exec(w) || [])[1] || "", clave = (/[;:]P:((?:\\.|[^;])*)/.exec(w) || [])[1] || "";
-      var sin = function(x) {
-        return x.replace(/\\(.)/g, "$1");
-      };
-      return "Wifi · " + T("Red") + ": " + sin(red) + (clave ? " · " + T("Contraseña") + ": " + sin(clave) : " · " + T("Sin contraseña"));
-    }
+    var w = wifi(t);
+    if (w) return T("Red") + ": " + w.red + "\n" + (w.clave ? T("Contraseña") + ": " + w.clave : T("Sin contraseña"));
     if (/^BEGIN:VCARD/i.test(t)) {
       var fn = (/^FN:(.*)$/im.exec(t) || [])[1], tel = (/^TEL[^:]*:(.*)$/im.exec(t) || [])[1], mail = (/^EMAIL[^:]*:(.*)$/im.exec(t) || [])[1];
-      return T("Contacto") + " · " + [ fn, tel, mail ].filter(Boolean).join(" · ");
+      return [ fn, tel, mail ].filter(Boolean).join("\n");
     }
     return t;
   }
