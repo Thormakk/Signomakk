@@ -32,8 +32,8 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=1" rel="stylesheet"/>
-<link href="/css/generador.css?v=1" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=2" rel="stylesheet"/>
+<link href="/css/generador.css?v=2" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="signo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("signomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -80,7 +80,34 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <circle class="ic-p" cx="33" cy="1" r="4.894" stroke-width="1.915"></circle>
 </g></g></svg><span class="marca-grande" data-no-traducir="">Signo<i>makk</i></span><h1>आपके कोड, जो आपके अपने कंप्यूटर पर बनाए गए हैं।</h1></div>
 <p class="bajada">किसी भी सर्वर पर कुछ अपलोड किए बिना QR और बारकोड बनाएं और पढ़ें। मुफ्त, कोई सीमा नहीं, कोई वॉटरमार्क नहीं, और कोई पंजीकरण नहीं।</p>
-<nav aria-label="टूल" class="indice"><section><h2>QR बनाएं</h2><a class="destacada" href="/hi/qr-code-generator/">क्यूआर जनरेटर</a><a href="/hi/website-qr-code/">वेबसाइट क्यूआर कोड</a><a href="/hi/wifi-qr-code/">वाईफाई क्यूआर</a><a href="/hi/contact-qr-code/">संपर्क कार्ड QR कोड</a><a href="/hi/qr-code-with-logo/">लोगो के साथ QR</a><a href="/hi/google-review-qr-code/">Google समीक्षाओं के लिए QR</a><a href="/hi/bulk-qr-code-generator/">एक साथ कई QR कोड</a></section><section><h2>बारकोड बनाएं</h2><a class="destacada" href="/hi/barcode-generator/">बारकोड जनरेटर</a><a href="/hi/upc-barcode-generator/">UPC कोड</a><a href="/hi/code-128-generator/">Code 128</a><a href="/hi/data-matrix-generator/">Data Matrix</a><a href="/hi/isbn-barcode-generator/">पुस्तकों के लिए ISBN</a><a href="/hi/bulk-barcode-generator/">एक साथ कई बारकोड</a></section><section><h2>कोड पढ़ें</h2><a class="destacada" href="/hi/qr-code-reader/">QR पढ़ें</a><a class="destacada" href="/hi/barcode-reader/">बारकोड पढ़ें</a></section></nav>
+<div class="portada-gen"><section aria-label="जेनरेटर" class="gen">
+<div class="gen-datos">
+<div aria-label="QR कोड में क्या होता है" class="gen-tipos" role="tablist">
+<button aria-selected="true" data-tipo="enlace" role="tab" type="button">लिंक</button>
+<button aria-selected="false" data-tipo="texto" role="tab" type="button">टेक्स्ट</button>
+<button aria-selected="false" data-tipo="wifi" role="tab" type="button">Wifi</button>
+<button aria-selected="false" data-tipo="contacto" role="tab" type="button">संपर्क करें</button>
+<button aria-selected="false" data-tipo="correo" role="tab" type="button">ईमेल</button>
+</div>
+<div class="gen-panel activo" data-panel="enlace"><div class="campo"><label for="c-enlace">पता</label><input autocomplete="off" id="c-enlace" inputmode="url" placeholder="https://example.com" type="url"/></div></div>
+<div class="gen-panel" data-panel="texto"><div class="campo"><label for="c-texto">टेक्स्ट</label><textarea id="c-texto" placeholder="Escribí o pegá el texto"></textarea></div></div>
+<div class="gen-panel" data-panel="wifi"><div class="campos-par"><div class="campo"><label for="c-red">नेटवर्क नाम</label><input autocomplete="off" id="c-red"/></div><div class="campo"><label for="c-clave">पासवर्ड</label><input autocomplete="off" id="c-clave"/></div></div></div>
+<div class="gen-panel" data-panel="contacto"><div class="campos-par"><div class="campo"><label for="c-nombre">नाम</label><input autocomplete="off" id="c-nombre"/></div><div class="campo"><label for="c-tel">फ़ोन</label><input autocomplete="off" id="c-tel" type="tel"/></div><div class="campo"><label for="c-mail">ईमेल</label><input autocomplete="off" id="c-mail" type="email"/></div><div class="campo"><label for="c-empresa">कंपनी</label><input autocomplete="off" id="c-empresa"/></div></div></div>
+<div class="gen-panel" data-panel="correo"><div class="campos-par"><div class="campo"><label for="c-para">के लिए</label><input autocomplete="off" id="c-para" type="email"/></div><div class="campo"><label for="c-asunto">विषय</label><input autocomplete="off" id="c-asunto"/></div></div></div>
+</div>
+<div class="gen-vista">
+<div class="gen-codigo vacio" id="codigo"><p class="gen-espera">कोड यहाँ टाइप करते समय दिखाई देता है।</p></div>
+<div class="gen-descargas"><button disabled="" id="d-png" type="button">PNG</button><button disabled="" id="d-svg" type="button">SVG</button></div>
+</div>
+</section>
+<div aria-label="विकल्प" class="h-opciones portada-opc">
+<div class="colores" data-color="frente"><span class="colores-rot">कोड रंग: <b>स्याही</b></span><div class="muestras"></div></div>
+<div class="colores" data-color="fondo"><span class="colores-rot">पृष्ठभूमि का रंग: <b>सफ़ेद</b></span><div class="muestras"></div></div>
+<div class="colores logo-op"><span class="colores-rot">केंद्र में लोगो: <b id="logo-nombre">कोई नहीं</b></span><div class="logo-botones"><button id="logo-elegir" type="button">इमेज चुनें</button><button hidden="" id="logo-quitar" type="button">हटाएँ</button></div><input accept="image/*" hidden="" id="logo-archivo" type="file"/></div>
+<div class="desp" data-op="margen"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">मार्जिन</span> <span class="desp-valor">सामान्य</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="1" role="option">बिना मार्जिन</li><li aria-selected="true" data-v="4" role="option">सामान्य</li><li aria-selected="false" data-v="8" role="option">पूर्णतया</li></ul></div>
+<div class="desp" data-op="tamano"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">PNG आकार</span> <span class="desp-valor">1000 × 1000 px</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="500" role="option">500 × 500 px</li><li aria-selected="true" data-v="1000" role="option">1000 × 1000 px</li><li aria-selected="false" data-v="2000" role="option">2000 × 2000 px</li><li aria-selected="false" data-corto="4000 × 4000 px" data-v="4000" role="option">4000 × 4000 px (बड़े प्रिंटिंग के लिए)</li></ul></div>
+</div>
+</div>
 </section>
 <aside aria-label="विज्ञापन" class="anuncio anuncio-franja"><div><b class="t728" data-medida="728 × 90"></b><b class="t468" data-medida="468 × 60"></b><small>विज्ञापन स्थान 1</small></div></aside>
 </div></div>
@@ -98,11 +125,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Thormakk से भी: <a data-no-traducir="" href="https://folio.thormakk.dev/hi/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/hi/">Imagomakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/hi/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/hi/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=1"></script>
-<script src="/js/i18n/hi.js?v=1"></script>
-<script src="/js/i18n.js?v=1"></script>
-<script src="/js/barra.js?v=1"></script>
-<script src="/js/comun.js?v=1"></script>
-<script src="/js/sitio.js?v=1"></script>
+<script src="/js/i18n/rutas.js?v=2"></script>
+<script src="/js/i18n/hi.js?v=2"></script>
+<script src="/js/i18n.js?v=2"></script>
+<script src="/js/barra.js?v=2"></script>
+<script src="/js/comun.js?v=2"></script>
+<script src="/js/sitio.js?v=2"></script>
+<script src="/js/qr.js?v=2"></script>
+<script defer="" src="/vendor/bwip-js-min.js"></script>
 </body>
 </html>

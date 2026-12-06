@@ -94,3 +94,9 @@
 .portada > .anuncio-franja{margin-top:auto!important;padding-top:0!important;margin-bottom:56px}
 body:has(#vista-portada) .pie{margin-top:0}
 @media (max-width:779px){ .h-opciones > .anuncio:first-child{margin-top:calc(50px - var(--sep,32px))} }
+.portada-gen{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.portada .h-opciones.portada-opc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:0}
+.portada .h-opciones.portada-opc > .desp{margin:0}
+@media (max-width:760px){.portada .h-opciones.portada-opc{grid-template-columns:1fr}}
+@media (min-width:1024px){ [data-anuncio="columna"] .portada-gen{max-width:min(760px,calc(100% - 2*(160px + 40px)))} }
+.portada .h-opciones.portada-opc > .logo-op{grid-column:1/-1;order:3;max-width:none}

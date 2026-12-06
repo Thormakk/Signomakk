@@ -12,8 +12,8 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=1" rel="stylesheet"/>
-<link href="/css/generador.css?v=1" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=2" rel="stylesheet"/>
+<link href="/css/generador.css?v=2" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="signo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("signomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -60,7 +60,34 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <circle class="ic-p" cx="33" cy="1" r="4.894" stroke-width="1.915"></circle>
 </g></g></svg><span class="marca-grande" data-no-traducir="">Signo<i>makk</i></span><h1>Kendi bilgisayarınızda oluşturulan kodlarınız.</h1></div>
 <p class="bajada">Hiçbir sunucuya yüklemeden QR ve barkodlar oluşturun ve okuyun. Ücretsiz, sınır yok, filigran yok ve kayıt yok.</p>
-<nav aria-label="Araçlar" class="indice"><section><h2>QR oluştur</h2><a class="destacada" href="/tr/qr-jeneratoru/">QR jeneratörü</a><a href="/tr/web-sitesi-qr-kodu/">Web sitesi QR kodu</a><a href="/tr/wifi-qr/">WiFi QR</a><a href="/tr/iletisim-karti-qr-kodu/">İletişim kartı QR kodu</a><a href="/tr/logolu-qr/">Logolu QR</a><a href="/tr/google-yorumlari-icin-qr/">Google yorumları için QR</a><a href="/tr/birden-fazla-qr-kodu-ayni-anda/">Birden fazla QR kodu aynı anda</a></section><section><h2>Barkod oluşturun</h2><a class="destacada" href="/tr/barkod-olusturucu/">Barkod oluşturucu</a><a href="/tr/upc-kodu/">UPC Kodu</a><a href="/tr/code-128/">Code 128</a><a href="/tr/data-matrix/">Data Matrix</a><a href="/tr/kitaplar-icin-isbn/">Kitaplar için ISBN</a><a href="/tr/ayni-anda-bircok-barkod/">Aynı anda birçok barkod</a></section><section><h2>Kodları okuma</h2><a class="destacada" href="/tr/qr-okuma/">QR Okuma</a><a class="destacada" href="/tr/barkodu-okuyun/">Barkodu okuyun</a></section></nav>
+<div class="portada-gen"><section aria-label="Jeneratör" class="gen">
+<div class="gen-datos">
+<div aria-label="QR kodunun taşıdığı şeyler" class="gen-tipos" role="tablist">
+<button aria-selected="true" data-tipo="enlace" role="tab" type="button">Bağlantı</button>
+<button aria-selected="false" data-tipo="texto" role="tab" type="button">Metin</button>
+<button aria-selected="false" data-tipo="wifi" role="tab" type="button">Wifi</button>
+<button aria-selected="false" data-tipo="contacto" role="tab" type="button">İletişim</button>
+<button aria-selected="false" data-tipo="correo" role="tab" type="button">E-posta</button>
+</div>
+<div class="gen-panel activo" data-panel="enlace"><div class="campo"><label for="c-enlace">Adres</label><input autocomplete="off" id="c-enlace" inputmode="url" placeholder="https://example.com" type="url"/></div></div>
+<div class="gen-panel" data-panel="texto"><div class="campo"><label for="c-texto">Metin</label><textarea id="c-texto" placeholder="Escribí o pegá el texto"></textarea></div></div>
+<div class="gen-panel" data-panel="wifi"><div class="campos-par"><div class="campo"><label for="c-red">Ağ adı</label><input autocomplete="off" id="c-red"/></div><div class="campo"><label for="c-clave">Parola</label><input autocomplete="off" id="c-clave"/></div></div></div>
+<div class="gen-panel" data-panel="contacto"><div class="campos-par"><div class="campo"><label for="c-nombre">Ad</label><input autocomplete="off" id="c-nombre"/></div><div class="campo"><label for="c-tel">Telefon</label><input autocomplete="off" id="c-tel" type="tel"/></div><div class="campo"><label for="c-mail">E-posta</label><input autocomplete="off" id="c-mail" type="email"/></div><div class="campo"><label for="c-empresa">Şirket</label><input autocomplete="off" id="c-empresa"/></div></div></div>
+<div class="gen-panel" data-panel="correo"><div class="campos-par"><div class="campo"><label for="c-para">İçin</label><input autocomplete="off" id="c-para" type="email"/></div><div class="campo"><label for="c-asunto">Konu</label><input autocomplete="off" id="c-asunto"/></div></div></div>
+</div>
+<div class="gen-vista">
+<div class="gen-codigo vacio" id="codigo"><p class="gen-espera">Kod yazarken burada görünür.</p></div>
+<div class="gen-descargas"><button disabled="" id="d-png" type="button">PNG</button><button disabled="" id="d-svg" type="button">SVG</button></div>
+</div>
+</section>
+<div aria-label="Seçenekler" class="h-opciones portada-opc">
+<div class="colores" data-color="frente"><span class="colores-rot">Kod rengi: <b>Mürekkep</b></span><div class="muestras"></div></div>
+<div class="colores" data-color="fondo"><span class="colores-rot">Arka plan rengi: <b>Beyaz</b></span><div class="muestras"></div></div>
+<div class="colores logo-op"><span class="colores-rot">Ortadaki logo: <b id="logo-nombre">Hiçbiri</b></span><div class="logo-botones"><button id="logo-elegir" type="button">Görüntü seç</button><button hidden="" id="logo-quitar" type="button">Kaldır</button></div><input accept="image/*" hidden="" id="logo-archivo" type="file"/></div>
+<div class="desp" data-op="margen"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Kenar boşluğu</span> <span class="desp-valor">Normal</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="1" role="option">Kenar boşluksuz</li><li aria-selected="true" data-v="4" role="option">Normal</li><li aria-selected="false" data-v="8" role="option">Geniş</li></ul></div>
+<div class="desp" data-op="tamano"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">PNG boyut</span> <span class="desp-valor">1000 × 1000 px</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="500" role="option">500 × 500 px</li><li aria-selected="true" data-v="1000" role="option">1000 × 1000 px</li><li aria-selected="false" data-v="2000" role="option">2000 × 2000 px</li><li aria-selected="false" data-corto="4000 × 4000 px" data-v="4000" role="option">4000 × 4000 px (büyük baskı için)</li></ul></div>
+</div>
+</div>
 </section>
 <aside aria-label="Reklam" class="anuncio anuncio-franja"><div><b class="t728" data-medida="728 × 90"></b><b class="t468" data-medida="468 × 60"></b><small>Reklam alanı 1</small></div></aside>
 </div></div>
@@ -78,11 +105,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Ayrıca Thormakk'den: <a data-no-traducir="" href="https://folio.thormakk.dev/tr/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/tr/">Imagomakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/tr/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/tr/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=1"></script>
-<script src="/js/i18n/tr.js?v=1"></script>
-<script src="/js/i18n.js?v=1"></script>
-<script src="/js/barra.js?v=1"></script>
-<script src="/js/comun.js?v=1"></script>
-<script src="/js/sitio.js?v=1"></script>
+<script src="/js/i18n/rutas.js?v=2"></script>
+<script src="/js/i18n/tr.js?v=2"></script>
+<script src="/js/i18n.js?v=2"></script>
+<script src="/js/barra.js?v=2"></script>
+<script src="/js/comun.js?v=2"></script>
+<script src="/js/sitio.js?v=2"></script>
+<script src="/js/qr.js?v=2"></script>
+<script defer="" src="/vendor/bwip-js-min.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@
   if (!(window.CSS && CSS.supports && CSS.supports("transition-timing-function", RESORTE))) RESORTE = "cubic-bezier(.22,.8,.25,1)";
   var LOCAL = location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname);
   var HERR = (location.pathname.match(/^\/(?:[a-z]{2}\/)?([^\/]+)\/$/) || [])[1] || "portada";
+  if (/^[a-z]{2}$/.test(HERR)) HERR = "portada";
   function cambiarAlto(el, cambio) {
     if (QUIETO || !el.animate) {
       cambio();

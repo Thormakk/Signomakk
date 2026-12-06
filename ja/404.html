@@ -12,8 +12,8 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=1" rel="stylesheet"/>
-<link href="/css/generador.css?v=1" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=2" rel="stylesheet"/>
+<link href="/css/generador.css?v=2" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="signo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("signomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -60,7 +60,34 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <circle class="ic-p" cx="33" cy="1" r="4.894" stroke-width="1.915"></circle>
 </g></g></svg><span class="marca-grande" data-no-traducir="">Signo<i>makk</i></span><h1>あなたのコードは、自分のコンピューターで作ったものです。</h1></div>
 <p class="bajada">サーバーに何もアップロードすることなくQRやバーコードを作成・読み取れます。無料、制限なし、ウォーターマークなし、登録も不要。</p>
-<nav aria-label="ツール" class="indice"><section><h2>QRを作成する</h2><a class="destacada" href="/ja/qr-code-generator/">QRジェネレーター</a><a href="/ja/website-qr-code/">ウェブサイトQRコード</a><a href="/ja/wifi-qr-code/">WiFi QR</a><a href="/ja/contact-qr-code/">連絡先カードQRコード</a><a href="/ja/qr-code-with-logo/">ロゴ付きQRカード</a><a href="/ja/google-review-qr-code/">Googleレビュー用QR</a><a href="/ja/bulk-qr-code-generator/">複数のQRコードを一括作成</a></section><section><h2>バーコードを作成する</h2><a class="destacada" href="/ja/barcode-generator/">バーコードジェネレーター</a><a href="/ja/upc-barcode-generator/">UPCコード</a><a href="/ja/code-128-generator/">Code 128</a><a href="/ja/data-matrix-generator/">Data Matrix</a><a href="/ja/isbn-barcode-generator/">書籍用ISBN</a><a href="/ja/bulk-barcode-generator/">複数のバーコードを一括作成</a></section><section><h2>コードを読む</h2><a class="destacada" href="/ja/qr-code-reader/">QRを読む</a><a class="destacada" href="/ja/barcode-reader/">バーコードを読む</a></section></nav>
+<div class="portada-gen"><section aria-label="発電機" class="gen">
+<div class="gen-datos">
+<div aria-label="QRコードが伝えるもの" class="gen-tipos" role="tablist">
+<button aria-selected="true" data-tipo="enlace" role="tab" type="button">リンク</button>
+<button aria-selected="false" data-tipo="texto" role="tab" type="button">テキスト</button>
+<button aria-selected="false" data-tipo="wifi" role="tab" type="button">Wifi</button>
+<button aria-selected="false" data-tipo="contacto" role="tab" type="button">お問い合わせ</button>
+<button aria-selected="false" data-tipo="correo" role="tab" type="button">メール</button>
+</div>
+<div class="gen-panel activo" data-panel="enlace"><div class="campo"><label for="c-enlace">住所</label><input autocomplete="off" id="c-enlace" inputmode="url" placeholder="https://example.com" type="url"/></div></div>
+<div class="gen-panel" data-panel="texto"><div class="campo"><label for="c-texto">テキスト</label><textarea id="c-texto" placeholder="Escribí o pegá el texto"></textarea></div></div>
+<div class="gen-panel" data-panel="wifi"><div class="campos-par"><div class="campo"><label for="c-red">ネットワーク名</label><input autocomplete="off" id="c-red"/></div><div class="campo"><label for="c-clave">パスワード</label><input autocomplete="off" id="c-clave"/></div></div></div>
+<div class="gen-panel" data-panel="contacto"><div class="campos-par"><div class="campo"><label for="c-nombre">名前</label><input autocomplete="off" id="c-nombre"/></div><div class="campo"><label for="c-tel">電話</label><input autocomplete="off" id="c-tel" type="tel"/></div><div class="campo"><label for="c-mail">メール</label><input autocomplete="off" id="c-mail" type="email"/></div><div class="campo"><label for="c-empresa">会社</label><input autocomplete="off" id="c-empresa"/></div></div></div>
+<div class="gen-panel" data-panel="correo"><div class="campos-par"><div class="campo"><label for="c-para">For</label><input autocomplete="off" id="c-para" type="email"/></div><div class="campo"><label for="c-asunto">件名</label><input autocomplete="off" id="c-asunto"/></div></div></div>
+</div>
+<div class="gen-vista">
+<div class="gen-codigo vacio" id="codigo"><p class="gen-espera">入力するとコードが表示されます。</p></div>
+<div class="gen-descargas"><button disabled="" id="d-png" type="button">PNG</button><button disabled="" id="d-svg" type="button">SVG</button></div>
+</div>
+</section>
+<div aria-label="オプション" class="h-opciones portada-opc">
+<div class="colores" data-color="frente"><span class="colores-rot">コードカラー: <b>インク</b></span><div class="muestras"></div></div>
+<div class="colores" data-color="fondo"><span class="colores-rot">背景色: <b>白</b></span><div class="muestras"></div></div>
+<div class="colores logo-op"><span class="colores-rot">中央のロゴ: <b id="logo-nombre">なし</b></span><div class="logo-botones"><button id="logo-elegir" type="button">画像を選択</button><button hidden="" id="logo-quitar" type="button">削除</button></div><input accept="image/*" hidden="" id="logo-archivo" type="file"/></div>
+<div class="desp" data-op="margen"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">余白</span> <span class="desp-valor">ノーマル</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="1" role="option">余白なし</li><li aria-selected="true" data-v="4" role="option">ノーマル</li><li aria-selected="false" data-v="8" role="option">ワイド</li></ul></div>
+<div class="desp" data-op="tamano"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">PNGサイズ</span> <span class="desp-valor">1000 × 1000 px</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="500" role="option">500 × 500 px</li><li aria-selected="true" data-v="1000" role="option">1000 × 1000 px</li><li aria-selected="false" data-v="2000" role="option">2000 × 2000 px</li><li aria-selected="false" data-corto="4000 × 4000 px" data-v="4000" role="option">4000 × 4000 px(大印刷用)</li></ul></div>
+</div>
+</div>
 </section>
 <aside aria-label="広告" class="anuncio anuncio-franja"><div><b class="t728" data-medida="728 × 90"></b><b class="t468" data-medida="468 × 60"></b><small>広告スペース 1</small></div></aside>
 </div></div>
@@ -78,11 +105,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">また Thormakkより: <a data-no-traducir="" href="https://folio.thormakk.dev/ja/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/ja/">Imagomakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/ja/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/ja/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=1"></script>
-<script src="/js/i18n/ja.js?v=1"></script>
-<script src="/js/i18n.js?v=1"></script>
-<script src="/js/barra.js?v=1"></script>
-<script src="/js/comun.js?v=1"></script>
-<script src="/js/sitio.js?v=1"></script>
+<script src="/js/i18n/rutas.js?v=2"></script>
+<script src="/js/i18n/ja.js?v=2"></script>
+<script src="/js/i18n.js?v=2"></script>
+<script src="/js/barra.js?v=2"></script>
+<script src="/js/comun.js?v=2"></script>
+<script src="/js/sitio.js?v=2"></script>
+<script src="/js/qr.js?v=2"></script>
+<script defer="" src="/vendor/bwip-js-min.js"></script>
 </body>
 </html>
