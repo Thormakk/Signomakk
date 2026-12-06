@@ -101,3 +101,5 @@ body:has(#vista-portada) .pie{margin-top:0}
 @media (min-width:1024px){ [data-anuncio="columna"] .portada-gen{max-width:min(760px,calc(100% - 2*(160px + 40px)))} }
 .portada .h-opciones.portada-opc > .logo-op{grid-column:1/-1;order:3;max-width:none}
 .gen-codigo:not(.vacio) > svg,.gen-codigo:not(.vacio) > canvas,.gen-codigo:not(.vacio) > img{background:repeating-conic-gradient(#d4d4d4 0 25%,#fff 0 50%) 0 0/12px 12px}
+@media (hover:none) and (pointer:coarse){.vacia .lector-botones .boton-elegir:not([hidden]){display:inline-flex}}
+@media (hover:none) and (pointer:coarse){.lector-zona .zona-sub{display:none}}
