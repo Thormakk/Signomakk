@@ -32,8 +32,8 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=21" rel="stylesheet"/>
-<link href="/css/generador.css?v=21" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=22" rel="stylesheet"/>
+<link href="/css/generador.css?v=22" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="signo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("signomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -90,7 +90,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <div class="colores" data-color="fondo"><span class="colores-rot">배경색: <b>흰색</b></span><div class="muestras"></div></div>
 <div class="desp" data-op="altura"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">바 높이</span> <span class="desp-valor">정상</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="0" role="option">낮음</li><li aria-selected="true" data-v="1" role="option">정상</li><li aria-selected="false" data-v="2" role="option">높음</li></ul></div>
 <div class="desp" data-op="texto"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">아래 숫자</span> <span class="desp-valor">표시</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="1" role="option">표시</li><li aria-selected="false" data-v="0" role="option">표시 안 함</li></ul></div>
-<div class="desp" data-op="escala"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">PNG 크기</span> <span class="desp-valor">매체</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="2" role="option">작게</li><li aria-selected="true" data-v="4" role="option">매체</li><li aria-selected="false" data-v="8" role="option">크게</li><li aria-selected="false" data-corto="Muy grande" data-v="16" role="option">매우 크다(인쇄용)</li></ul></div>
+<div class="desp" data-op="escala"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">PNG 크기</span> <span class="desp-valor">중간</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="2" role="option">작게</li><li aria-selected="true" data-v="4" role="option">중간</li><li aria-selected="false" data-v="8" role="option">크게</li><li aria-selected="false" data-corto="Muy grande" data-v="16" role="option">매우 크다(인쇄용)</li></ul></div>
 <aside aria-label="광고" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>광고 공간 1</small></div></aside>
 </aside>
 <div class="h-resto"><section class="h-sec"><h2>사용 순서</h2><ol><li>텍스트 또는 숫자를 입력하세요: 문자, 숫자, 기호를 허용합니다.</li><li>색상, 높이, 그리고 원한다면 아래 텍스트도 조정하세요.</li><li>라벨 또는 라벨 프린터용 PNG 또는 SVG 에 다운로드하세요.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Signomakk를 이용해 주셔서 감사합니다. 도움이 되었나요? <button data-ts="si" type="button">예</button> · <button data-ts="no" type="button">아니요</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>자주 묻는 질문</h2><details><summary>코드 128은 무엇에 사용되나요?</summary><p>회사 내나 물류에서 물류를 식별하기 위해 패키지, 팔레트, 창고 위치, 장비, 문서 등을 식별할 수 있습니다. 매장에서 제품을 판매하는 데는 적합하지 않으며, 이를 위해서는 EAN이나 UPC를 사용합니다.</p></details><details><summary>무엇이 담길 수 있을까요?</summary><p>대문자와 소문자 문자, 숫자, 그리고 대부분의 키보드 기호. 길이가 길수록 코드가 더 넓어집니다.</p></details><details><summary>혹시 독자 중 읽어보신 분 계신가요?</summary><p>네. 세계에서 가장 널리 사용되는 바코드 중 하나이며, 휴대용 리더기와 대부분의 휴대폰 앱에서 읽힙니다.</p></details><details><summary>제 데이터가 어딘가에 업로드되어 있나요?</summary><p>아니요. 코드는 브라우저에서 생성되며 컴퓨터를 벗어나지 않습니다.</p></details></section></div>
@@ -109,13 +109,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Thormakk의 다른 앱: <a data-no-traducir="" href="https://folio.thormakk.dev/ko/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/ko/">Imagomakk</a> · <a data-no-traducir="" href="https://rota.thormakk.dev/ko/">Rotamakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/ko/">Verbomakk</a> · <a data-no-traducir="" href="https://audio.thormakk.dev/ko/">Auremakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/ko/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/ko/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=21"></script>
-<script src="/js/i18n/ko.js?v=21"></script>
-<script src="/js/i18n.js?v=21"></script>
-<script src="/js/barra.js?v=21"></script>
-<script src="/js/comun.js?v=21"></script>
-<script src="/js/sitio.js?v=21"></script>
-<script src="/js/barras.js?v=21"></script>
+<script src="/js/i18n/rutas.js?v=22"></script>
+<script src="/js/i18n/ko.js?v=22"></script>
+<script src="/js/i18n.js?v=22"></script>
+<script src="/js/barra.js?v=22"></script>
+<script src="/js/comun.js?v=22"></script>
+<script src="/js/sitio.js?v=22"></script>
+<script src="/js/barras.js?v=22"></script>
 <script defer="" src="/vendor/bwip-js-min.js"></script>
 </body>
 </html>

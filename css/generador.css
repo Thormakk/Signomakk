@@ -112,3 +112,6 @@ body:has(#vista-portada) .pie{margin-top:0}
 .leido-acciones .boton-principal:hover{color:var(--bg)}
 .leer-otro{margin-top:14px;align-self:flex-start}
 .leer-otro[hidden]{display:none}
+.logo-ajustes{display:contents}
+.logo-ajustes[hidden]{display:none}
+.portada .h-opciones.portada-opc > .logo-ajustes > .desp{order:4;margin:0}

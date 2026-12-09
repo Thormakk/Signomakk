@@ -32,8 +32,8 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=21" rel="stylesheet"/>
-<link href="/css/generador.css?v=21" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=22" rel="stylesheet"/>
+<link href="/css/generador.css?v=22" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="signo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("signomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -104,6 +104,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <div class="colores" data-color="frente"><span class="colores-rot">代码颜色： <b>墨水</b></span><div class="muestras"></div></div>
 <div class="colores" data-color="fondo"><span class="colores-rot">背景色： <b>白色</b></span><div class="muestras"></div></div>
 <div class="colores logo-op"><span class="colores-rot">中央的标志： <b id="logo-nombre">无</b></span><div class="logo-botones"><button id="logo-elegir" type="button">选择图片</button><button hidden="" id="logo-quitar" type="button">移除</button></div><input accept="image/*" hidden="" id="logo-archivo" type="file"/></div>
+<div class="logo-ajustes" hidden="" id="logo-ajustes"><div class="desp" data-op="logoForma"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">形状</span> <span class="desp-valor">圆角</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="0" role="option">圆角</li><li aria-selected="false" data-v="1" role="option">圆形</li></ul></div><div class="desp" data-op="logoBorde"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">边框</span> <span class="desp-valor">否</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="0" role="option">否</li><li aria-selected="false" data-v="1" role="option">是</li></ul></div><div class="desp" data-op="logoTam"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">大小</span> <span class="desp-valor">中等</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="80" role="option">小</li><li aria-selected="true" data-v="90" role="option">中等</li><li aria-selected="false" data-v="100" role="option">大</li></ul></div></div>
 <div class="desp" data-op="margen"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">边距</span> <span class="desp-valor">正常</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="1" role="option">无边距</li><li aria-selected="true" data-v="4" role="option">正常</li><li aria-selected="false" data-v="8" role="option">宽</li></ul></div>
 <div class="desp" data-op="tamano"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">PNG尺寸</span> <span class="desp-valor">1000 × 1000 px</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="500" role="option">500 × 500 px</li><li aria-selected="true" data-v="1000" role="option">1000 × 1000 px</li><li aria-selected="false" data-v="2000" role="option">2000 × 2000 px</li><li aria-selected="false" data-corto="4000 × 4000 px" data-v="4000" role="option">4000 × 4000 像素（用于大面积打印）</li></ul></div>
 </div>
@@ -125,13 +126,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Thormakk 的其他应用: <a data-no-traducir="" href="https://folio.thormakk.dev/zh/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/zh/">Imagomakk</a> · <a data-no-traducir="" href="https://rota.thormakk.dev/zh/">Rotamakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/zh/">Verbomakk</a> · <a data-no-traducir="" href="https://audio.thormakk.dev/zh/">Auremakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/zh/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/zh/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=21"></script>
-<script src="/js/i18n/zh.js?v=21"></script>
-<script src="/js/i18n.js?v=21"></script>
-<script src="/js/barra.js?v=21"></script>
-<script src="/js/comun.js?v=21"></script>
-<script src="/js/sitio.js?v=21"></script>
-<script src="/js/qr.js?v=21"></script>
+<script src="/js/i18n/rutas.js?v=22"></script>
+<script src="/js/i18n/zh.js?v=22"></script>
+<script src="/js/i18n.js?v=22"></script>
+<script src="/js/barra.js?v=22"></script>
+<script src="/js/comun.js?v=22"></script>
+<script src="/js/sitio.js?v=22"></script>
+<script src="/js/qr.js?v=22"></script>
 <script defer="" src="/vendor/bwip-js-min.js"></script>
 </body>
 </html>

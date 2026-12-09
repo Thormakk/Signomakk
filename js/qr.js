@@ -9,7 +9,10 @@
     tamano: 1e3,
     matriz: null,
     logo: null,
-    logoImg: null
+    logoImg: null,
+    logoForma: 0,
+    logoBorde: 0,
+    logoTam: 90
   };
   Signo.muestras(d.querySelector('[data-color="frente"]'), Signo.FRENTES, estado.frente, function(c) {
     estado.frente = c;
@@ -81,25 +84,58 @@
     return "";
   }
   function cajaLogo(t) {
-    var lado = t - estado.margen * 2, c = lado * .22, m = c * .12, img = estado.logoImg;
-    var r = img.width / img.height, w = r >= 1 ? c : c * r, h = r >= 1 ? c / r : c;
+    var lado = t - estado.margen * 2, P = lado * .22 * 1.24, img = estado.logoImg, f = estado.logoTam / 100, G = .35;
+    var Q = (P - (estado.logoBorde === 1 ? 2 * G : 0)) * f;
+    var r = img.width / img.height, w = r >= 1 ? Q : Q * r, h = r >= 1 ? Q / r : Q;
+    var circ = estado.logoForma === 1, pw = circ ? P : w + (P - Q), ph = circ ? P : h + (P - Q);
     return {
       x: (t - w) / 2,
       y: (t - h) / 2,
       w: w,
       h: h,
-      px: (t - w) / 2 - m,
-      py: (t - h) / 2 - m,
-      pw: w + 2 * m,
-      ph: h + 2 * m
+      px: (t - pw) / 2,
+      py: (t - ph) / 2,
+      pw: pw,
+      ph: ph,
+      circ: circ,
+      borde: estado.logoBorde === 1,
+      cx: t / 2,
+      R: P / 2,
+      g: G
     };
   }
   function logoSvg(t) {
     if (!estado.logo) return "";
     var k = cajaLogo(t), f = estado.fondo === "transparent" ? "#FFFFFF" : estado.fondo;
-    return '<rect x="' + k.px + '" y="' + k.py + '" width="' + k.pw + '" height="' + k.ph + '" rx="' + k.pw * .12 + '" fill="' + f + '"/>' + '<image href="' + estado.logo + '" x="' + k.x + '" y="' + k.y + '" width="' + k.w + '" height="' + k.h + '" preserveAspectRatio="xMidYMid meet"/>';
+    var trazo = k.borde ? ' stroke="' + estado.frente + '" stroke-width="' + k.g + '"' : "";
+    var placa = k.circ ? '<circle cx="' + k.cx + '" cy="' + k.cx + '" r="' + (k.R - (k.borde ? k.g / 2 : 0)) + '" fill="' + f + '"' + trazo + "/>" : '<rect x="' + (k.px + (k.borde ? k.g / 2 : 0)) + '" y="' + (k.py + (k.borde ? k.g / 2 : 0)) + '" width="' + (k.pw - (k.borde ? k.g : 0)) + '" height="' + (k.ph - (k.borde ? k.g : 0)) + '" rx="' + Math.min(k.pw, k.ph) * .12 + '" fill="' + f + '"' + trazo + "/>";
+    var recorte = k.circ ? '<clipPath id="logo-circ"><circle cx="' + k.cx + '" cy="' + k.cx + '" r="' + (k.R - (k.borde ? k.g : 0)) + '"/></clipPath>' : "";
+    return placa + recorte + '<image href="' + estado.logo + '" x="' + k.x + '" y="' + k.y + '" width="' + k.w + '" height="' + k.h + '" preserveAspectRatio="xMidYMid meet"' + (k.circ ? ' clip-path="url(#logo-circ)"' : "") + "/>";
   }
-  var eLogo = d.getElementById("logo-archivo"), bLogo = d.getElementById("logo-elegir"), qLogo = d.getElementById("logo-quitar"), nLogo = d.getElementById("logo-nombre");
+  function sinMargen(img) {
+    var c = d.createElement("canvas"), W = c.width = img.naturalWidth, H = c.height = img.naturalHeight, g = c.getContext("2d");
+    g.drawImage(img, 0, 0);
+    var a;
+    try {
+      a = g.getImageData(0, 0, W, H).data;
+    } catch (e) {
+      return null;
+    }
+    var x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) if (a[(y * W + x) * 4 + 3] > 8) {
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      if (y > y1) y1 = y;
+    }
+    if (x1 < 0 || x0 === 0 && y0 === 0 && x1 === W - 1 && y1 === H - 1) return null;
+    var o = d.createElement("canvas");
+    o.width = x1 - x0 + 1;
+    o.height = y1 - y0 + 1;
+    o.getContext("2d").drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+    return o.toDataURL("image/png");
+  }
+  var eLogo = d.getElementById("logo-archivo"), bLogo = d.getElementById("logo-elegir"), qLogo = d.getElementById("logo-quitar"), nLogo = d.getElementById("logo-nombre"), aLogo = d.getElementById("logo-ajustes");
   if (bLogo) {
     bLogo.addEventListener("click", function() {
       eLogo.click();
@@ -111,14 +147,25 @@
       lector.onload = function() {
         var img = new Image;
         img.onload = function() {
-          Signo.conLogo = true;
-          estado.logo = lector.result;
-          estado.logoImg = img;
-          nLogo.textContent = f.name;
-          qLogo.hidden = false;
-          dibujar();
+          var recortado = sinMargen(img);
+          if (recortado) {
+            var i2 = new Image;
+            i2.onload = function() {
+              listo(recortado, i2);
+            };
+            i2.src = recortado;
+          } else listo(lector.result, img);
         };
         img.src = lector.result;
+        function listo(url, im) {
+          Signo.conLogo = true;
+          estado.logo = url;
+          estado.logoImg = im;
+          nLogo.textContent = f.name;
+          qLogo.hidden = false;
+          if (aLogo) aLogo.hidden = false;
+          dibujar();
+        }
       };
       lector.readAsDataURL(f);
       eLogo.value = "";
@@ -128,6 +175,7 @@
       estado.logo = estado.logoImg = null;
       nLogo.textContent = "Ninguno";
       qLogo.hidden = true;
+      if (aLogo) aLogo.hidden = true;
       dibujar();
     });
   }
@@ -197,11 +245,27 @@
     for (var y = 0; y < m.pixy; y++) for (var x = 0; x < n; x++) if (m.pixs[y * n + x]) g.fillRect(Math.floor((x + estado.margen) * k), Math.floor((y + estado.margen) * k), Math.ceil(k), Math.ceil(k));
     if (estado.logo) {
       var kk = cajaLogo(t);
+      var e = kk.borde ? kk.g * k : 0;
       g.fillStyle = estado.fondo === "transparent" ? "#FFFFFF" : estado.fondo;
-      redondeado(g, kk.px * k, kk.py * k, kk.pw * k, kk.ph * k, kk.pw * k * .12);
+      if (kk.circ) {
+        g.beginPath();
+        g.arc(kk.cx * k, kk.cx * k, kk.R * k - e / 2, 0, Math.PI * 2);
+      } else redondeado(g, kk.px * k + e / 2, kk.py * k + e / 2, kk.pw * k - e, kk.ph * k - e, Math.min(kk.pw, kk.ph) * k * .12);
       g.fill();
+      if (e) {
+        g.lineWidth = e;
+        g.strokeStyle = estado.frente;
+        g.stroke();
+      }
+      g.save();
+      if (kk.circ) {
+        g.beginPath();
+        g.arc(kk.cx * k, kk.cx * k, kk.R * k - e, 0, Math.PI * 2);
+        g.clip();
+      }
       g.imageSmoothingQuality = "high";
       g.drawImage(estado.logoImg, kk.x * k, kk.y * k, kk.w * k, kk.h * k);
+      g.restore();
     }
     c.toBlob(alListo, "image/png");
   }
