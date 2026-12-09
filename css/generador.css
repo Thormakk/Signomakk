@@ -115,3 +115,5 @@ body:has(#vista-portada) .pie{margin-top:0}
 .logo-ajustes{display:contents}
 .logo-ajustes[hidden]{display:none}
 .portada .h-opciones.portada-opc > .logo-ajustes > .desp{order:4;margin:0}
+.logo-botones{align-items:center;gap:12px}
+.logo-botones .boton-borde{padding:5px 12px;min-height:36px;font-size:13px}
