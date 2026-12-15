@@ -214,6 +214,7 @@
       if (i >= l.length) {
         capa.texto("Armando el ZIP…");
         setTimeout(function() {
+          if (corte) return;
           var zip = fflate.zipSync(archivos, {
             level: 0
           });
