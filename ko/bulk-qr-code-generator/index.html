@@ -32,8 +32,8 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=34" rel="stylesheet"/>
-<link href="/css/generador.css?v=34" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=35" rel="stylesheet"/>
+<link href="/css/generador.css?v=35" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="signo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("signomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -71,7 +71,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <header class="h-cabeza"><div class="h-linea"><span></span><h1>QR 코드 일괄 생성</h1><span></span></div>
 <p class="bajada">목록을 붙여넣고 한 줄마다 QR 코드를 한 ZIP에 함께 다운로드할 수 있습니다. 무료, 제한 없음, 등록 필요, 서버 업로드 불필요.</p></header>
 <div class="h-principal">
-<section aria-label="발전기" class="gen">
+<section aria-label="생성기" class="gen">
 <div class="gen-datos">
 <div class="campo"><label for="c-lote">한 줄당 하나의 콘텐츠: 주소, 문자, 또는 번호</label><textarea class="lote-texto" id="c-lote" placeholder="https://example.com/product-1
 https://example.com/product-2
@@ -81,7 +81,7 @@ https://example.com/product-3"></textarea></div>
 <div class="gen-vista">
 <div class="gen-codigo vacio" id="codigo"><p class="gen-espera">여기 목록의 첫 번째 코드가 나타납니다.</p></div>
 <p class="lote-cuenta" id="lote-cuenta">QR 0개</p>
-<div class="gen-descargas"><button disabled="" id="d-png" type="button">ZIP PNG</button><button disabled="" id="d-svg" type="button">ZIP SVG</button></div>
+<div class="gen-descargas"><button disabled="" id="d-png" type="button">PNG 포함 ZIP</button><button disabled="" id="d-svg" type="button">ZIP SVG</button></div>
 </div>
 </section>
 <aside aria-label="광고" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>광고 공간 1</small></div></aside>
@@ -91,11 +91,11 @@ https://example.com/product-3"></textarea></div>
 <div class="colores" data-color="fondo"><span class="colores-rot">배경색: <b>흰색</b></span><div class="muestras"></div></div>
 <div class="colores logo-op"><span class="colores-rot">중앙에 있는 로고: <b id="logo-nombre">없음</b></span><div class="logo-botones"><button class="boton-borde" id="logo-elegir" type="button">이미지 선택</button><button hidden="" id="logo-quitar" type="button">제거</button></div><input accept="image/*" hidden="" id="logo-archivo" type="file"/></div>
 <div class="logo-ajustes" hidden="" id="logo-ajustes"><div class="desp" data-op="logoForma"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">모양</span> <span class="desp-valor">둥글게</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="0" role="option">둥글게</li><li aria-selected="false" data-v="1" role="option">원</li></ul></div><div class="desp" data-op="logoBorde"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">테두리</span> <span class="desp-valor">아니요</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="0" role="option">아니요</li><li aria-selected="false" data-v="1" role="option">예</li></ul></div><div class="desp" data-op="logoTam"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">크기</span> <span class="desp-valor">중간</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="80" role="option">작게</li><li aria-selected="true" data-v="90" role="option">중간</li><li aria-selected="false" data-v="100" role="option">크게</li></ul></div></div>
-<div class="desp" data-op="margen"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">여백</span> <span class="desp-valor">정상</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="1" role="option">여백 없음</li><li aria-selected="true" data-v="4" role="option">정상</li><li aria-selected="false" data-v="8" role="option">와이드</li></ul></div>
+<div class="desp" data-op="margen"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">여백</span> <span class="desp-valor">보통</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="1" role="option">여백 없음</li><li aria-selected="true" data-v="4" role="option">보통</li><li aria-selected="false" data-v="8" role="option">와이드</li></ul></div>
 <div class="desp" data-op="tamano"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">PNG 크기</span> <span class="desp-valor">1000 × 1000 px</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="500" role="option">500 × 500 px</li><li aria-selected="true" data-v="1000" role="option">1000 × 1000 px</li><li aria-selected="false" data-v="2000" role="option">2000 × 2000 px</li><li aria-selected="false" data-corto="4000 × 4000 px" data-v="4000" role="option">4000 × 4000 px (대용량 인쇄용)</li></ul></div>
 <aside aria-label="광고" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>광고 공간 1</small></div></aside>
 </aside>
-<div class="h-resto"><section class="h-sec"><h2>사용 순서</h2><ol><li>목록을 붙여넣기: 행당 한 개의 콘텐츠. Excel이나 스프레드시트에서 복사한 열을 붙여넣을 수도 있습니다.</li><li>색상을 조정하고, 원한다면 로고를 추가하세요: 모두에게 적용됩니다.</li><li>"ZIP PNG" 또는 "ZIP SVG"을 탭하고 그들이 스폰될 때까지 기다리세요.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Signomakk를 이용해 주셔서 감사합니다. 도움이 되었나요? <button data-ts="si" type="button">예</button> · <button data-ts="no" type="button">아니요</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>자주 묻는 질문</h2><details><summary>한 번에 몇 개나 할 수 있을까요?</summary><p>고정된 한계는 없고, 컴퓨터의 메모리에 따라 다릅니다. 수백 개는 문제없이 만들어집니다.</p></details><details><summary>파일 이름이 뭐예요?</summary><p>이들은 "001-ejemplo.com_producto-1.png"처럼 줄 번호와 내용의 시작 부분을 포함해 목록과 같은 순서로 정렬됩니다.</p></details><details><summary>제 데이터가 어딘가에 업로드되어 있나요?</summary><p>아니요. 모든 것은 브라우저에 구축되어 있고 컴퓨터에서 나가지 않습니다.</p></details><details><summary>빈 줄은 어쩌고요?</summary><p>건너뛰기: 파일을 생성하지 마십시오.</p></details></section></div>
+<div class="h-resto"><section class="h-sec"><h2>사용 순서</h2><ol><li>목록을 붙여넣기: 행당 한 개의 콘텐츠. Excel이나 스프레드시트에서 복사한 열을 붙여넣을 수도 있습니다.</li><li>색상을 조정하고, 원한다면 로고를 추가하세요: 모두에게 적용됩니다.</li><li>"PNG 포함 ZIP" 또는 "ZIP SVG"을 탭하고 그들이 스폰될 때까지 기다리세요.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Signomakk를 이용해 주셔서 감사합니다. 도움이 되었나요? <button data-ts="si" type="button">예</button> · <button data-ts="no" type="button">아니요</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>자주 묻는 질문</h2><details><summary>한 번에 몇 개나 할 수 있을까요?</summary><p>고정된 한계는 없고, 컴퓨터의 메모리에 따라 다릅니다. 수백 개는 문제없이 만들어집니다.</p></details><details><summary>파일 이름이 뭐예요?</summary><p>이들은 "001-ejemplo.com_producto-1.png"처럼 줄 번호와 내용의 시작 부분을 포함해 목록과 같은 순서로 정렬됩니다.</p></details><details><summary>제 데이터가 어딘가에 업로드되어 있나요?</summary><p>아니요. 모든 것은 브라우저에 구축되어 있고 컴퓨터에서 나가지 않습니다.</p></details><details><summary>빈 줄은 어쩌고요?</summary><p>건너뛰기: 파일을 생성하지 마십시오.</p></details></section></div>
 </div></div>
 </main>
 <footer class="pie">
@@ -111,14 +111,14 @@ https://example.com/product-3"></textarea></div>
 <span class="otras">Thormakk의 다른 앱: <a data-no-traducir="" href="https://folio.thormakk.dev/ko/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/ko/">Imagomakk</a> · <a data-no-traducir="" href="https://rota.thormakk.dev/ko/">Rotamakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/ko/">Verbomakk</a> · <a data-no-traducir="" href="https://audio.thormakk.dev/ko/">Auremakk</a> · <a data-no-traducir="" href="https://calcu.thormakk.dev/ko/">Calcumakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/ko/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/ko/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=34"></script>
-<script src="/js/i18n/ko.js?v=34"></script>
-<script src="/js/i18n.js?v=34"></script>
-<script src="/js/barra.js?v=34"></script>
+<script src="/js/i18n/rutas.js?v=35"></script>
+<script src="/js/i18n/ko.js?v=35"></script>
+<script src="/js/i18n.js?v=35"></script>
+<script src="/js/barra.js?v=35"></script>
 <script src="/vendor/fflate.min.js"></script>
-<script src="/js/comun.js?v=34"></script>
-<script src="/js/sitio.js?v=34"></script>
-<script src="/js/qr.js?v=34"></script>
+<script src="/js/comun.js?v=35"></script>
+<script src="/js/sitio.js?v=35"></script>
+<script src="/js/qr.js?v=35"></script>
 <script defer="" src="/vendor/bwip-js-min.js"></script>
 </body>
 </html>
